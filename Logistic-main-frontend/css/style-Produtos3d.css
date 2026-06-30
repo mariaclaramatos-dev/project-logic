@@ -1,0 +1,278 @@
+/* ===================================
+   RESET
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===================================
+   BODY
+=================================== */
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    background:
+    radial-gradient(
+        circle at center,
+        #111827 0%,
+        #020617 100%
+    );
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    color:white;
+}
+
+/* ===================================
+   CONTAINER
+=================================== */
+
+.produto{
+
+    width:100%;
+    height:100vh;
+}
+
+/* ===================================
+   CARD 3D
+=================================== */
+
+.produto-card{
+
+    position:relative;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    background:transparent;
+}
+
+/* ===================================
+   GLOW EFFECT
+=================================== */
+
+.produto-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+    height:600px;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(59,130,246,0.22),
+        transparent 70%
+    );
+
+    filter:blur(70px);
+
+    z-index:0;
+
+    animation:pulse 5s ease-in-out infinite;
+}
+
+/* ===================================
+   IFRAME //Skechfab
+=================================== */
+
+iframe{
+
+    position:relative;
+
+    z-index:2;
+
+    width:100%;
+
+    height:100vh;
+
+    border:none;
+
+    background:transparent;
+
+    animation:float 5s ease-in-out infinite;
+
+    filter:
+    drop-shadow(
+        0 0 40px rgba(59,130,246,0.35)
+    );
+}
+
+/* ===================================
+   BOTÃO VOLTAR
+=================================== */
+
+.btn-back{
+
+    position:fixed;
+
+    top:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:999;
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    opacity:0.75;
+
+    transition:0.3s;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.3);
+}
+
+.btn-back:hover{
+
+    opacity:1;
+
+    transform:
+    translateX(-50%)
+    translateY(-3px);
+
+    background:rgba(255,255,255,0.15);
+
+    box-shadow:
+    0 10px 30px rgba(59,130,246,0.25);
+}
+
+/* ===================================
+   ANIMAÇÃO FLOAT
+=================================== */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* ===================================
+   ANIMAÇÃO GLOW
+=================================== */
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+        opacity:0.6;
+    }
+
+    50%{
+        transform:scale(1.1);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:0.6;
+    }
+
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media(max-width:768px){
+
+    .btn-back{
+
+        width:160px;
+
+        padding:12px 20px;
+
+        font-size:0.9rem;
+    }
+
+}
+
+/* ===================================
+   PLACEHOLDER PRODUTO 3
+=================================== */
+.produto-placeholder{
+    padding:24px;
+}
+
+.placeholder-3d{
+    position:relative;
+    z-index:2;
+    width:min(90%, 520px);
+    min-height:320px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    text-align:center;
+    border-radius:32px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(18px);
+    box-shadow:0 24px 70px rgba(0,0,0,.35);
+}
+
+.placeholder-3d span{
+    width:96px;
+    height:96px;
+    display:grid;
+    place-items:center;
+    border-radius:28px;
+    background:linear-gradient(135deg, rgba(96,165,250,.35), rgba(167,139,250,.25));
+    font-size:1.7rem;
+    font-weight:800;
+}
+
+.placeholder-3d h1{
+    font-size:clamp(1.6rem, 7vw, 2.5rem);
+}
+
+.placeholder-3d p{
+    color:rgba(255,255,255,.72);
+}

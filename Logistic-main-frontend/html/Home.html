@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/stylesHome.css">
+  <title>Logistic</title>
+  <style>
+    .select-estilizado {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #333;
+      border-radius: 6px;
+      background-color: #1e1e26;
+      color: #fff;
+      appearance: none;
+      background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+      background-repeat: no-repeat;
+      background-position: right 10px top 50%;
+      background-size: 10px auto;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="menu-lateral">
+    <header class="logo-sistema">
+      <h1>Logistic</h1>
+    </header>
+
+    <nav class="navegacao-menu">
+      <div class="item-menu">
+        <button type="button" class="botao-menu active" onclick="mostrarPagina('dashboard', this)">
+          <i class="fa-solid fa-chart-column"></i>
+          <span>Dashboard</span>
+        </button>
+      </div>
+      <div class="item-menu">
+        <button type="button" class="botao-menu" onclick="mostrarPagina('vendas', this)">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Vendas</span>
+        </button>
+      </div>
+      <div class="item-menu">
+        <button type="button" class="botao-menu" onclick="mostrarPagina('estoque', this)">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Estoque</span>
+        </button>
+      </div>
+      <div class="item-menu">
+        <button type="button" class="botao-menu" onclick="mostrarPagina('cadastro', this)">
+          <i class="fa-solid fa-users"></i>
+          <span>Cadastros</span>
+        </button>
+      </div>
+      <div class="item-menu">
+        <button type="button" class="botao-menu" onclick="mostrarPagina('relatorios', this)">
+          <i class="fa-solid fa-file-alt"></i>
+          <span>Relatórios</span>
+        </button>
+      </div>
+    </nav>
+
+    <footer class="perfil-usuario">
+      <div class="perfil-info">
+        <img src="../img/user.png" alt="Foto do usuário">
+        <div class="info-usuario">
+          <h3 id="nome-usuario-logado">Carregando...</h3>
+          <p>Administrador</p>
+        </div>
+      </div>
+      <button type="button" class="botao-sair" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Sair
+      </button>
+    </footer>
+  </aside>
+
+  <main class="conteudo-principal">
+    
+    <section id="dashboard" class="pagina pagina-ativa">
+      <header class="cabecalho-pagina">
+        <h2>Dashboard</h2>
+      </header>
+      
+      <div class="dashboard-container" style="margin: 20px; border-radius: 8px; box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2); overflow: hidden; height: 560px;">
+          
+          <iframe 
+              title="Dashboard de vendas" 
+              width="100%" 
+              height="600" 
+              src="https://app.powerbi.com/view?r=eyJrIjoiZDFmZDA2MTgtYWY0OC00YjE2LWFjZTAtY2Q1OTljNzZiYzFjIiwidCI6IjE1YWIwOGRkLWUxNGQtNDc5Zi1hYWRmLWVhYWY5MDEzZDEwNCJ9&pageName=f46bd88428dcedb8d7a0&navContentPaneEnabled=false&filterPaneEnabled=false" 
+              frameborder="0" 
+              allowFullScreen="true"
+              style="border: none; display: block;">
+          </iframe>
+
+      </div>
+    </section>
+
+    <section id="vendas" class="pagina">
+      <section class="container-vendas">
+        <header class="cabecalho-vendas">
+          <div>
+            <span class="tag-pagina">Área comercial</span>
+            <h2>Gestão de Vendas</h2>
+            <p>Acompanhe pedidos, metas e cadastre novas vendas em uma tela moderna e objetiva.</p>
+          </div>
+          <button type="button" class="botao-nova-venda">
+            <i class="fa-solid fa-plus"></i> Nova venda
+          </button>
+        </header>
+
+        <section class="cards-indicadores-vendas">
+          <article class="card-indicador-venda">
+            <div class="icone-indicador"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div><span>Faturamento</span><strong id="kpi-faturamento">R$ 0,00</strong><small>Atualizado ao vivo</small></div>
+          </article>
+          <article class="card-indicador-venda">
+            <div class="icone-indicador"><i class="fa-solid fa-cart-shopping"></i></div>
+            <div><span>Pedidos</span><strong id="kpi-pedidos">0</strong><small>No sistema</small></div>
+          </article>
+          <article class="card-indicador-venda">
+            <div class="icone-indicador"><i class="fa-solid fa-truck-fast"></i></div>
+            <div><span>Entregas</span><strong>94%</strong><small>No prazo</small></div>
+          </article>
+          <article class="card-indicador-venda">
+            <div class="icone-indicador"><i class="fa-solid fa-user-check"></i></div>
+            <div><span>Clientes ativos</span><strong id="kpi-clientes">0</strong><small>Base total</small></div>
+          </article>
+        </section>
+
+        <section class="layout-vendas">
+          <form class="painel-venda form-venda">
+            <div class="titulo-painel">
+              <h3>Registrar venda</h3>
+              <p>Preencha os dados principais do pedido.</p>
+            </div>
+            <div class="grid-form-venda">
+              <div class="campo-venda">
+                <label for="venda-cliente">Cliente</label>
+                <select id="venda-cliente" class="select-estilizado" required>
+                  <option value="">Carregando clientes...</option>
+                </select>
+                <small style="display: block; margin-top: 5px; color: #94a3b8;">
+                  Não encontrou? <span onclick="mostrarPagina('cadastro', document.querySelectorAll('.botao-menu')[3])" style="color: #0ea5e9; cursor: pointer; text-decoration: underline;">Cadastre novo cliente aqui.</span>
+                </small>
+              </div>
+              <div class="campo-venda">
+                <label for="venda-produto">Produto</label>
+                <select id="venda-produto" class="select-estilizado" required>
+                  <option value="">Carregando produtos...</option>
+                </select>
+              </div>
+              <div class="campo-venda">
+                <label for="venda-quantidade">Quantidade</label>
+                <input id="venda-quantidade" type="number" min="1" placeholder="0" required>
+              </div>
+              <div class="campo-venda">
+                <label for="venda-valor">Valor total</label>
+                <input id="venda-valor" class="campo-moeda" type="text" placeholder="R$ 0,00" readonly required>
+              </div>
+            </div>
+            <button type="submit" class="botao-finalizar-venda"><i class="fa-solid fa-check"></i> Finalizar venda</button>
+          </form>
+
+          <article class="painel-venda painel-ranking">
+            <div class="titulo-painel"><h3>Produtos mais vendidos</h3><p>Resumo rápido de desempenho.</p></div>
+            <div class="item-ranking"><span>Notebook Gamer</span><strong>42 vendas</strong></div>
+            <div class="barra-ranking"><span style="width:88%"></span></div>
+            <div class="item-ranking"><span>RTX 4090</span><strong>31 vendas</strong></div>
+            <div class="barra-ranking"><span style="width:68%"></span></div>
+            <div class="item-ranking"><span>Monitor 240Hz</span><strong>24 vendas</strong></div>
+            <div class="barra-ranking"><span style="width:52%"></span></div>
+          </article>
+        </section>
+
+        <section class="painel-venda tabela-vendas">
+          <div class="titulo-painel"><h3>Últimas vendas</h3><p>Pedidos recentes do sistema comercial.</p></div>
+          <div class="linha-tabela cabecalho-tabela"><span>Pedido</span><span>Cliente</span><span>Status</span><span>Total</span></div>
+          
+          <div id="lista-ultimas-vendas">
+             <div class="linha-tabela">
+                <span>Carregando vendas...</span>
+             </div>
+          </div>
+          
+        </section>
+      </section>
+    </section>
+
+    <section id="estoque" class="pagina">
+      <header class="cabecalho-pagina">
+        <h2>Controle de Estoque</h2>
+        <p>Visualize os níveis atuais de estoque e identifique produtos com baixa disponibilidade.</p>
+      </header>
+
+      <section class="painel-venda tabela-vendas">
+        <div class="titulo-painel">
+          <h3>Produtos em Estoque</h3>
+        </div>
+
+        <div class="linha-tabela cabecalho-tabela">
+          <span>Produto</span>
+          <span>Quantidade</span>
+          <span>Preço Unitário</span>
+          <span>Status</span>
+        </div>
+
+        <div id="corpo-tabela-estoque">
+          <div class="linha-tabela">
+            <span>Carregando dados...</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="cadastro" class="pagina">
+      <section class="container-cadastro">
+        <header class="cabecalho-pagina"><h2>Cadastro</h2></header>
+        <section class="grade-cadastro">
+          <form class="card-cadastro">
+            <h3><i class="fa-solid fa-box"></i> Produto</h3>
+            <label>Nome do Produto</label><input id="produto-nome" type="text" placeholder="Digite o nome" required>
+            <label>Preço</label><input id="produto-preco" type="text" class="campo-moeda" placeholder="R$ 0,00" required>
+            <label>Quantidade</label><input id="produto-quantidade" type="number" placeholder="0" required>
+            <button type="submit"><i class="fa-solid fa-plus"></i> Cadastrar</button>
+          </form>
+          <form class="card-cadastro">
+            <h3><i class="fa-solid fa-user"></i> Cliente</h3>
+            <label>Nome</label><input id="cliente-nome" type="text" placeholder="Nome completo" required>
+            <label>Email</label><input id="cliente-email" type="email" placeholder="email@email.com" required>
+            <label>Telefone</label><input id="cliente-telefone" type="tel" placeholder="(00) 00000-0000" required>
+            <label>CPF/CNPJ</label><input id="cliente-documento" type="text" placeholder="000.000.000-00" required>
+            <button type="submit"><i class="fa-solid fa-plus"></i> Cadastrar</button>
+          </form>
+          <form class="card-cadastro">
+            <h3><i class="fa-solid fa-truck"></i> Fornecedor</h3>
+            <label>Nome</label><input id="fornecedor-nome" type="text" placeholder="Fornecedor" required>
+            <label>Email</label><input id="fornecedor-email" type="email" placeholder="contato@email.com" required>
+            <label>Telefone</label><input id="fornecedor-telefone" type="tel" placeholder="(00) 00000-0000" required>
+            <label>CPF/CNPJ</label><input id="fornecedor-documento" type="text" placeholder="00.000.000/0001-00" required>
+            <button type="submit"><i class="fa-solid fa-plus"></i> Cadastrar</button>
+          </form>
+          <form class="card-cadastro" id="form-usuario-sistema">
+            <h3><i class="fa-solid fa-user-shield"></i> Novo Usuário</h3>
+            <label>Nome Completo</label><input id="usuario-nome" type="text" placeholder="Nome do usuário" required>
+            <label>E-mail</label><input id="usuario-email" type="email" placeholder="acesso@empresa.com" required>
+            <label>Senha de Acesso</label><input id="usuario-senha" type="password" placeholder="Senha segura" required>
+            <button type="submit" style="background-color: #0ea5e9;"><i class="fa-solid fa-cloud-arrow-up"></i> Salvar dados</button>
+          </form>
+        </section>
+      </section>
+    </section>
+
+    <section id="relatorios" class="pagina"><header class="cabecalho-pagina"><h2>Relatórios</h2></header></section>
+  </main>
+
+  <div id="toast" class="toast">Cadastro realizado com sucesso!</div>
+  <script src="../js/script.js"></script>
+</body>
+</html>
